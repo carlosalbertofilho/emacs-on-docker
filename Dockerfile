@@ -149,7 +149,7 @@ ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
 
 # Instala o Doom Emacs
-RUN ~/.config/emacs/bin/doom install --force --fonts --install --aot
+RUN ~/.config/emacs/bin/doom install --force --install --aot
 
 # Sincroniza a configuração do Doom após copiar os arquivos
 RUN ~/.config/emacs/bin/doom sync

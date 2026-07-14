@@ -6,8 +6,8 @@
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
-;; (setq user-full-name "John Doe"
-;;       user-mail-address "john@doe.com")
+(setq user-full-name "Carlos Alberto Filho"
+       user-mail-address "carlosalberto_filho@outlook.com")
 
 ;; Doom exposes five (optional) variables for controlling fonts in Doom:
 ;;
@@ -61,9 +61,6 @@
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/org/")
-
-;; suprime os warnings do ellama
-(setq warning-suppress-types '(llm))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `after!' block, otherwise Doom's defaults may override your settings. E.g.
@@ -208,7 +205,7 @@ Esta função é segura para ser chamada em qualquer modo C/C++."
 
   ;; Desabilita "adivinhadores" de estilo que podem interferir
   (when (fboundp 'dtrt-indent-mode) (dtrt-indent-mode -1))
-  (setq-local editorconfig-mode nil)
+  ;;(when (fboundp 'editorconfig-mode) (editorconfig-mode -1))
 
   ;; Lógica de indentação específica para cada sistema
   (if (derived-mode-p 'c-ts-mode 'c++-ts-mode)
@@ -230,6 +227,7 @@ Esta função é segura para ser chamada em qualquer modo C/C++."
   (setq-local whitespace-style '(face trailing tabs tab-mark))
   (setq-local whitespace-display-mappings '((tab-mark 9 [187 9] [92 9])))
   (whitespace-mode 1)
+  (add-hook 'before-save-hook #'delete-trailing-whitespace nil t)
   (add-hook 'before-save-hook #'whitespace-cleanup nil t)
 
   ;; Adiciona o hook do header 42 de forma local ao buffer.
